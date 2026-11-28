@@ -30,12 +30,12 @@ cp $HOME/go/bin/kiichaind $HOME/.kiichain/cosmovisor/upgrades/v8.0.0/bin/
 ```
 
 ```
-mkdir -p $HOME/.kiichain/cosmovisor/upgrades/v8.0.2/bin
-wget https://github.com/KiiChain/kiichain/releases/download/v8.0.2/kiichaind-v8.0.2-linux-amd64 -O $HOME/.kiichain/cosmovisor/upgrades/v8.0.2/bin/kiichaind
-chmod +x $HOME/.kiichain/cosmovisor/upgrades/v8.0.2/bin/kiichaind
+mkdir -p $HOME/.kiichain/cosmovisor/upgrades/v8.0.3/bin
+wget https://github.com/KiiChain/kiichain/releases/download/v8.0.3/kiichaind-v8.0.3-linux-amd64 -O $HOME/.kiichain/cosmovisor/upgrades/v8.0.3/bin/kiichaind
+chmod +x $HOME/.kiichain/cosmovisor/upgrades/v8.0.3/bin/kiichaind
 ```
 ```
-$HOME/.kiichain/cosmovisor/upgrades/v8.0.2/bin/kiichaind version --long | grep -e commit -e version
+$HOME/.kiichain/cosmovisor/upgrades/v8.0.3/bin/kiichaind version --long | grep -e commit -e version
 ```
 ```
 kiichaind version --long | grep -e commit -e version
@@ -148,30 +148,18 @@ kiichaind  q bank balances $(kiichaind keys show wallet -a)
 kiichaind  q bank balances kii1s9uuamt582pn38ptq2chduawd2fzgzew7jrw3h --keyring-backend test
 ```
 kiichaind comet show-validator
-
+```
 nano $HOME/.kiichain/validator.json
+```
 
-{
-  "pubkey": {"@type":"/cosmos.crypto.ed25519.PubKey","key":"gOaAzBxytNBv3xv4UBAcAfIeKAH0N9UlpnKY/6X0NEI="},
-  "amount": "5000000000000000000akii",
-  "moniker": "Vinjan.Inc",
-  "identity": "7C66E36EA2B71F68",
-  "website": "https://vinjan-inc.com",
-  "security": "",
-  "details": "Staking Provider-IBC Relayer",
-  "commission-rate": "0.1",
-  "commission-max-rate": "1",
-  "commission-max-change-rate": "1",
-  "min-self-delegation": "1"
-}
-
+```
 kiichaind tx staking create-validator $HOME/.kiichain/validator.json \
 --from wallet \
 --chain-id oro_1336-1 \
 --gas-prices="100000000000akii" \
 --gas-adjustment=1.2 \
 --gas=auto
-
+```
 
 ### Unjail
 ```
@@ -179,14 +167,14 @@ kiichaind tx slashing unjail --from wallet --chain-id oro_1336-1 --gas-adjustmen
 ```
 ### Delegate
 ```
-kiichaind tx staking delegate kiivaloper1s9uuamt582pn38ptq2chduawd2fzgzewtycasr 1000000000000000000akii --from wallet --chain-id oro_1336-1 --gas-adjustment=1.5 --gas-prices 100000000000akii --gas auto --keyring-backend test
+kiichaind tx staking delegate kiivaloper1s9uuamt582pn38ptq2chduawd2fzgzewtycasr 1000000000000000000akii --from wallet --chain-id oro_1336-1 --gas-adjustment=1.5 --gas-prices 100000000000akii --gas auto
 ```
 ### WD
 ```
-kiichaind  tx distribution withdraw-rewards kiivaloper1s9uuamt582pn38ptq2chduawd2fzgzewtycasr --commission --from kii1s9uuamt582pn38ptq2chduawd2fzgzew7jrw3h --chain-id oro_1336-1 --gas-adjustment=1.5 --gas-prices 100000000000akii --gas auto --keyring-backend test
+kiichaind  tx distribution withdraw-rewards kiivaloper1s9uuamt582pn38ptq2chduawd2fzgzewtycasr --commission --from kii1s9uuamt582pn38ptq2chduawd2fzgzew7jrw3h --chain-id oro_1336-1 --gas-adjustment=1.5 --gas-prices 100000000000akii --gas auto
 ```
 ```
-kiichaind  tx distribution withdraw-rewards  kiivaloper1s9uuamt582pn38ptq2chduawd2fzgzewtycasr  --commission --from wallet --chain-id oro_1336-1 --gas-adjustment=2 --gas-prices 100000000000akii --gas auto --keyring-backend test
+kiichaind  tx distribution withdraw-rewards  kiivaloper1s9uuamt582pn38ptq2chduawd2fzgzewtycasr  --commission --from wallet --chain-id oro_1336-1 --gas-adjustment=2 --gas-prices 100000000000akii --gas auto
 ```
 ### Own Peer
 ```
@@ -194,7 +182,7 @@ echo $(kiichaind comet show-node-id)'@'$(curl -s ifconfig.me)':'$(cat $HOME/.kii
 ```
 ### Vote
 ```
-kiichaind tx gov vote 10 yes --from kii1s9uuamt582pn38ptq2chduawd2fzgzew7jrw3h --chain-id oro_1336-1 --gas-adjustment 1.3 --gas-prices=100000000000akii --keyring-backend test
+kiichaind tx gov vote 43 yes --from wallet --chain-id oro_1336-1 --gas-adjustment 1.5 --gas-prices=100000000000akii --gas auto --keyring-backend test
 ```
 ```
 sudo systemctl stop kiichaind
