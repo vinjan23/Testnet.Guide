@@ -5,11 +5,11 @@ git checkout v0.1.2
 make install
 ```
 ```
-wget https://github.com/worrellchain/worrell/releases/download/v0.2.0/v0.2.0_linux_amd64.tar.gz
-tar xzf v0.2.0_linux_amd64.tar.gz
+wget https://github.com/worrellchain/worrell/releases/download/v0.2.1/v0.2.1_linux_amd64.tar.gz
+tar xzf v0.2.1_linux_amd64.tar.gz
 chmod +x worrelld
 mv worrelld $HOME/go/bin/
-rm v0.2.0_linux_amd64.tar.gz
+rm v0.2.1_linux_amd64.tar.gz
 ```
 ```
 mkdir -p $HOME/.worrell/cosmovisor/genesis/bin
@@ -74,33 +74,14 @@ WantedBy=multi-user.target
 EOF
 ```
 ```
-cat > /etc/systemd/system/worrelld-2.service <<'EOF'
-[Unit]
-Description=Worrell Testnet-2
-After=network-online.target
-Wants=network-online.target
-[Service]
-User=root
-ExecStart=/root/.worrell-testnet-2/cosmovisor/genesis/bin/worrelld start --home /root/.worrell-testnet-2
-Restart=on-failure
-RestartSec=5
-LimitNOFILE=65535
-[Install]
-WantedBy=multi-user.target
-EOF
-```
-```
-worrelld start --home $HOME/.worrell-testnet-2
-```
-```
 sudo systemctl daemon-reload
-sudo systemctl enable worrelld-2
-sudo systemctl restart worrelld-2
-sudo journalctl -u worrelld-2 -f -o cat
+sudo systemctl enable worrelld
 ```
 ```
-worrelld status --home $HOME/.worrell-testnet-2 2>&1 | jq .sync_info
+sudo systemctl restart worrelld
+sudo journalctl -u worrelld -f -o cat
 ```
+
 ```
 worrelld status 2>&1 | jq .sync_info
 ```
@@ -116,8 +97,8 @@ nano $HOME/.worrell/validator.json
 ```
 
 {
-  "pubkey": {"@type":"/cosmos.crypto.ed25519.PubKey","key":"vcz9YYqbuy7H344Z4Zfay4kkfiD7nonbp/6yuWEsk7w="},
-  "amount": "1000000uworrell",
+  "pubkey": {"@type":"/cosmos.crypto.ed25519.PubKey","key":"njApGd7SCQvhDiEvCheA1naM5G7p4aqfhClTagwDQL8="},
+  "amount": "9000000uworrell",
   "moniker": "Vinjan.Inc",
   "identity": "7C66E36EA2B71F68",
   "website": "https://vinjan-inc.com",
@@ -132,7 +113,7 @@ nano $HOME/.worrell/validator.json
 ```
 worrelld tx staking create-validator $HOME/.worrell/validator.json \
 --from wallet \
---chain-id worrell-testnet-1 \
+--chain-id worrell-testnet-2 \
 --gas-prices=0.025uworrell \
 --gas-adjustment=1.5 \
 --gas=auto
@@ -154,7 +135,7 @@ worrelld tx staking edit-validator \
 ```
 curl -X POST http://164.68.98.186:4500 \
   -H "Content-Type: application/json" \
-  -d '{"address":"worrell1wch8djxcfwtwrph4e6ea8aehsftrt0ccrlpfp9"}'
+  -d '{"address":"worrell1m47m68tgltcuhz3q9fmgrvrprfg8spz0kkkw2t"}'
 ```
 ```
 worrelld tx distribution withdraw-rewards $(worrelld keys show wallet --bech val -a) --commission --from wallet --chain-id worrell-testnet-1 --gas-prices=0.025uworrell --gas-adjustment=1.5 --gas=auto
@@ -166,12 +147,12 @@ worrelld tx staking delegate $(worrelld keys show wallet --bech val -a) 10000000
 worrelld tx gov vote 2 yes --from wallet --chain-id worrell-testnet-1 --gas-adjustment=1.5 --gas-prices 0.025uworrell --gas auto
 ```
 ```
-sudo systemctl stop worrelld
-sudo systemctl disable worrelld
-sudo rm /etc/systemd/system/worrelld.service
+sudo systemctl stop worrelld-2
+sudo systemctl disable worrelld-2
+sudo rm /etc/systemd/system/worrelld-2.service
 sudo systemctl daemon-reload
 rm -rf $(which worrelld)
-rm -rf .worrell
+rm -rf .worrell-testnet-2
 rm -rf worrell
 rm -rf /root/go/bin/worrelld
 ```
