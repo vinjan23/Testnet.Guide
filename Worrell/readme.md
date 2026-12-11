@@ -16,6 +16,10 @@ mkdir -p $HOME/.worrell/cosmovisor/genesis/bin
 cp $HOME/go/bin/worrelld $HOME/.worrell/cosmovisor/genesis/bin/
 ```
 ```
+mkdir -p $HOME/.worrell/cosmovisor/upgrades/v0.2.1/bin
+cp $HOME/go/bin/worrelld $HOME/.worrell/cosmovisor/upgrades/v0.2.1/bin/
+```
+```
 mv worrelld $HOME/.worrell-testnet-2/cosmovisor/genesis/bin/
 chmod +x $HOME/.worrell-testnet-2/cosmovisor/genesis/bin/worrelld
 ```
@@ -25,7 +29,7 @@ sudo ln -s $HOME/.worrell/cosmovisor/current/bin/worrelld /usr/local/bin/worrell
 ```
 ### Cek versi
 ```
-$HOME/.worrell-testnet-2/cosmovisor/genesis/bin/worrelld version
+$HOME/.worrell/cosmovisor/upgrades/v0.2.1/bin/worrelld version --long | grep -e commit -e version
 ```
 ```
 worrelld init Vinjan.Inc --chain-id worrell-testnet-2
