@@ -30,12 +30,13 @@ cp $HOME/go/bin/kiichaind $HOME/.kiichain/cosmovisor/upgrades/v8.0.5/bin/
 ```
 
 ```
-mkdir -p $HOME/.kiichain/cosmovisor/upgrades/v8.0.3/bin
-wget https://github.com/KiiChain/kiichain/releases/download/v8.0.3/kiichaind-v8.0.3-linux-amd64 -O $HOME/.kiichain/cosmovisor/upgrades/v8.0.3/bin/kiichaind
-chmod +x $HOME/.kiichain/cosmovisor/upgrades/v8.0.3/bin/kiichaind
+mkdir -p $HOME/.kiichain/cosmovisor/upgrades/v8.0.6/bin
+wget https://github.com/KiiChain/kiichain/releases/download/v8.0.6/kiichaind-v8.0.6-linux-amd64
+mv kiichaind-v8.0.6-linux-amd64 $HOME/.kiichain/cosmovisor/upgrades/v8.0.6/bin/kiichaind
+chmod +x $HOME/.kiichain/cosmovisor/upgrades/v8.0.6/bin/kiichaind
 ```
 ```
-$HOME/.kiichain/cosmovisor/upgrades/v8.0.5/bin/kiichaind version --long | grep -e commit -e version
+$HOME/.kiichain/cosmovisor/upgrades/v8.0.6/bin/kiichaind version --long | grep -e commit -e version
 ```
 ```
 kiichaind version --long | grep -e commit -e version
