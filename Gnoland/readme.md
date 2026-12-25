@@ -6,7 +6,7 @@ make -C gno.land install.gnoland install.gnokey
 ```
 ```
 cd gno && git fetch --all --tags
-git checkout v1.9.0-rc.2
+git checkout v1.10.0-rc.1
 make -C gno.land install.gnoland install.gnokey
 ```
 ### Init
